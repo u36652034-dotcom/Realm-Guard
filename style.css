@@ -1,0 +1,600 @@
+/* ============================================================
+   Realm Guard - Tower Defense
+   Modern dark fantasy UI, fully responsive.
+   ============================================================ */
+
+:root {
+  --bg-0: #0d1017;
+  --bg-1: #151b26;
+  --bg-2: #1d2634;
+  --panel: rgba(23, 30, 42, 0.92);
+  --panel-border: #2c3a52;
+  --text: #e8edf5;
+  --text-dim: #93a1b5;
+  --accent: #f5c542;
+  --accent-2: #4fc3f7;
+  --green: #3ddc84;
+  --red: #ff5c6c;
+  --gold: #ffd166;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --radius: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.hidden {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at 20% -10%, #1b2436 0%, transparent 60%),
+    radial-gradient(1000px 700px at 110% 110%, #211a30 0%, transparent 55%),
+    var(--bg-0);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 10px;
+  gap: 10px;
+}
+
+/* ---------------- HUD ---------------- */
+#hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.brand-shield {
+  color: var(--accent);
+  font-size: 22px;
+  filter: drop-shadow(0 0 6px rgba(245, 197, 66, 0.6));
+}
+
+.brand-name {
+  font-size: 15px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hud-stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 64px;
+  justify-content: center;
+}
+
+.hud-ico {
+  font-size: 15px;
+}
+
+.hud-val {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-best {
+  border-color: rgba(255, 209, 102, 0.35);
+  color: var(--gold);
+}
+
+.hud-stat.low-lives .hud-val {
+  color: var(--red);
+  animation: pulse-red 1s infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* ---------------- Main layout ---------------- */
+#main {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+}
+
+#stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-1);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+canvas#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  image-rendering: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+/* ---------------- Side panel ---------------- */
+#panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 280px;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.panel-section {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow);
+}
+
+.panel-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.shop-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.shop-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.shop-item.selected {
+  border-color: var(--accent);
+  background: rgba(245, 197, 66, 0.12);
+  box-shadow: 0 0 14px rgba(245, 197, 66, 0.35);
+}
+
+.shop-item.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.shop-item.disabled:hover {
+  transform: none;
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.shop-icon {
+  font-size: 26px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.shop-name {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.shop-cost {
+  font-size: 11px;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------- Tower info ---------------- */
+.tower-info {
+  min-height: 150px;
+}
+
+.ti-empty {
+  color: var(--text-dim);
+  font-size: 13px;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.ti-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ti-icon {
+  font-size: 30px;
+}
+
+.ti-name {
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.ti-level {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.ti-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  margin-bottom: 12px;
+}
+
+.ti-stats > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  padding: 5px 8px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+}
+
+.ti-stats span {
+  color: var(--text-dim);
+}
+
+.ti-stats strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.ti-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------------- Buttons ---------------- */
+.btn {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.1s ease, background 0.12s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #ffd666, #e0a82e);
+  color: #241a05;
+  border-color: #ffdf8e;
+  box-shadow: 0 4px 14px rgba(245, 197, 66, 0.35);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-upgrade {
+  background: linear-gradient(180deg, #39d07a, #1f9d57);
+  border-color: #4fe39a;
+}
+
+.btn-sell {
+  background: linear-gradient(180deg, #ff7a5c, #d34a30);
+  border-color: #ff9b83;
+}
+
+.btn-big {
+  font-size: 16px;
+  padding: 14px 20px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel-note {
+  margin-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+
+/* ---------------- Overlays & menus ---------------- */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 11, 17, 0.78);
+  backdrop-filter: blur(6px);
+  z-index: 20;
+  animation: fade-in 0.25s ease;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.menu-card {
+  text-align: center;
+  background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 30px 36px;
+  width: min(420px, 90%);
+  animation: pop-in 0.3s ease;
+}
+
+.menu-card.small {
+  width: min(320px, 88%);
+  padding: 24px 26px;
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.menu-card h1 {
+  font-size: 34px;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.menu-card h2 {
+  font-size: 22px;
+  margin-bottom: 16px;
+}
+
+.logo-shield {
+  font-size: 52px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 16px rgba(245, 197, 66, 0.7));
+  display: block;
+  margin-bottom: 6px;
+}
+
+.tagline {
+  color: var(--text-dim);
+  margin: 6px 0 14px;
+  font-size: 14px;
+}
+
+.menu-hint {
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.menu-card .btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.menu-highscore {
+  margin-top: 14px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.menu-highscore strong {
+  display: block;
+  color: var(--gold);
+  font-size: 22px;
+  margin-top: 2px;
+}
+
+.go-title {
+  color: var(--red);
+}
+
+.go-wave {
+  color: var(--text-dim);
+  margin: 4px 0 14px;
+}
+
+.go-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.go-stats > div {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  padding: 10px 6px;
+}
+
+.go-stats span {
+  display: block;
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.go-stats strong {
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.new-record {
+  color: var(--gold);
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  animation: pulse-red 1.2s infinite;
+}
+
+/* ---------------- Wave banner ---------------- */
+.wave-banner {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 26px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--text);
+  background: linear-gradient(180deg, rgba(245, 197, 66, 0.25), rgba(245, 197, 66, 0.08));
+  border: 1px solid rgba(245, 197, 66, 0.5);
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  z-index: 10;
+  pointer-events: none;
+  animation: banner-in 0.4s ease;
+}
+
+.wave-banner.boss {
+  background: linear-gradient(180deg, rgba(255, 92, 108, 0.3), rgba(255, 92, 108, 0.1));
+  border-color: rgba(255, 92, 108, 0.6);
+  color: #ffd7dc;
+}
+
+.wave-banner.hidden {
+  display: none;
+}
+
+@keyframes banner-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-12px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 960px) {
+  #main {
+    flex-direction: column;
+  }
+
+  #panel {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .panel-section {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .shop-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .hud-brand .brand-name {
+    display: none;
+  }
+
+  .hud-stat {
+    min-width: 52px;
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+
+  .menu-card {
+    padding: 22px 18px;
+  }
+
+  .menu-card h1 {
+    font-size: 26px;
+  }
+
+  .shop-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
