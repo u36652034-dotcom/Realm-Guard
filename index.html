@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Realm Guard - a polished browser tower defense game built with pure HTML, CSS and vanilla JavaScript." />
+  <title>Realm Guard - Tower Defense(By Usman)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ======================= TOP HUD ======================= -->
+    <header id="hud">
+      <div class="hud-brand">
+        <span class="brand-shield">♞</span>
+        <span class="brand-name">REALM&nbsp;GUARD</span>
+      </div>
+      <div class="hud-stat" id="hud-coins" title="Coins">
+        <span class="hud-ico">🪙</span><span class="hud-val" id="coins-val">250</span>
+      </div>
+      <div class="hud-stat" id="hud-lives" title="Lives">
+        <span class="hud-ico">❤️</span><span class="hud-val" id="lives-val">20</span>
+      </div>
+      <div class="hud-stat" id="hud-wave" title="Wave">
+        <span class="hud-ico">🌊</span><span class="hud-val" id="wave-val">1</span>
+      </div>
+      <div class="hud-stat" id="hud-enemies" title="Enemies remaining">
+        <span class="hud-ico">☠️</span><span class="hud-val" id="enemies-val">0</span>
+      </div>
+      <div class="hud-stat" id="hud-score" title="Score">
+        <span class="hud-ico">✦</span><span class="hud-val" id="score-val">0</span>
+      </div>
+      <div class="hud-stat hud-best" id="hud-best" title="High score">
+        <span class="hud-ico">★</span><span class="hud-val" id="best-val">0</span>
+      </div>
+    </header>
+
+    <!-- ======================= MAIN LAYOUT ======================= -->
+    <div id="main">
+
+      <!-- ======================= GAME STAGE ======================= -->
+      <section id="stage">
+        <canvas id="game" width="1024" height="640"></canvas>
+
+        <!-- Wave banner (transient announcement) -->
+        <div id="wave-banner" class="wave-banner hidden"></div>
+
+        <!-- Main menu overlay -->
+        <div id="main-menu" class="overlay">
+          <div class="menu-card">
+            <div class="menu-logo">
+              <span class="logo-shield">♞</span>
+              <h1>REALM GUARD</h1>
+              <p class="tagline">Defend the realm. Outsmart the horde.</p>
+            </div>
+            <p class="menu-hint">Place towers beside the path, upgrade them, and stop every enemy from reaching the gate.</p>
+            <button id="btn-start" class="btn btn-primary btn-big">▶&nbsp; Start Game</button>
+            <div class="menu-highscore">
+              <span>Best score</span>
+              <strong id="menu-best">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pause overlay -->
+        <div id="pause-menu" class="overlay hidden">
+          <div class="menu-card small">
+            <h2>⏸ PAUSED</h2>
+            <button id="btn-resume" class="btn btn-primary">Resume</button>
+            <button id="btn-restart" class="btn btn-ghost">Restart</button>
+            <button id="btn-quit" class="btn btn-ghost">Main Menu</button>
+          </div>
+        </div>
+
+        <!-- Game over overlay -->
+        <div id="game-over" class="overlay hidden">
+          <div class="menu-card">
+            <h2 class="go-title">💀 THE REALM HAS FALLEN</h2>
+            <p class="go-wave">You survived <strong id="go-wave">1</strong> waves</p>
+            <div class="go-stats">
+              <div><span>Score</span><strong id="go-score">0</strong></div>
+              <div><span>Enemies slain</span><strong id="go-kills">0</strong></div>
+              <div><span>Best</span><strong id="go-best">0</strong></div>
+            </div>
+            <p id="new-record" class="new-record hidden">★ NEW HIGH SCORE! ★</p>
+            <button id="btn-again" class="btn btn-primary btn-big">↻&nbsp; Play Again</button>
+            <button id="btn-menu" class="btn btn-ghost">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= SIDE PANEL ======================= -->
+      <aside id="panel">
+
+        <!-- Tower shop -->
+        <div class="panel-section">
+          <h3 class="panel-title">🛠 Build</h3>
+          <div id="shop" class="shop-grid"></div>
+        </div>
+
+        <!-- Selected tower info -->
+        <div class="panel-section">
+          <h3 class="panel-title">ℹ Tower Info</h3>
+          <div id="tower-info" class="tower-info">
+            <div class="ti-empty">Select a tower to view details.</div>
+            <div class="ti-body hidden">
+              <div class="ti-head">
+                <span id="ti-icon" class="ti-icon">🏹</span>
+                <div>
+                  <div id="ti-name" class="ti-name">Archer</div>
+                  <div id="ti-level" class="ti-level">Lv 1</div>
+                </div>
+              </div>
+              <div class="ti-stats">
+                <div><span>Damage</span><strong id="ti-dmg">0</strong></div>
+                <div><span>Range</span><strong id="ti-range">0</strong></div>
+                <div><span>Fire rate</span><strong id="ti-rate">0</strong></div>
+                <div><span>Special</span><strong id="ti-special">-</strong></div>
+              </div>
+              <div class="ti-actions">
+                <button id="btn-upgrade" class="btn btn-upgrade">⬆ Upgrade <span id="upgrade-cost">0</span>🪙</button>
+                <button id="btn-sell" class="btn btn-sell">Sell <span id="sell-value">0</span>🪙</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="panel-section">
+          <h3 class="panel-title">⚙ Controls</h3>
+          <div class="controls">
+            <button id="btn-wave" class="btn btn-primary hidden">▶ Start Wave</button>
+            <button id="btn-pause" class="btn btn-ghost">⏸ Pause</button>
+            <button id="btn-speed" class="btn btn-ghost">⏩ x1</button>
+            <button id="btn-restart-side" class="btn btn-ghost">↻ Restart</button>
+          </div>
+          <p class="panel-note">
+            Click a tower type, then a grass tile to build.<br />
+            Click a tower to upgrade or sell it.
+          </p>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
